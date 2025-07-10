@@ -9,8 +9,9 @@ import {
   generateAuthSig,
 } from "@lit-protocol/auth-helpers";
 import { LIT_ABILITY } from "@lit-protocol/constants";
+import { IRYS_GATEWAY_URL, LIT_NETWORK_NAME, getAccessControlConditions } from "@/constants";
 
-const gatewayAddress = "https://gateway.irys.xyz/";
+const gatewayAddress = IRYS_GATEWAY_URL;
 
 const getIrysUploader = async () => {
   const provider = new ethers.BrowserProvider(window.ethereum);
@@ -20,29 +21,8 @@ const getIrysUploader = async () => {
 };
 
 const litClient = new LitNodeClient({
-  litNetwork: "datil-dev",
+  litNetwork: LIT_NETWORK_NAME,
 });
-
-/**
- * Define access control conditions for encryption.
- * @returns {object[]} Array of access control conditions.
- * @author @lukecd
- */
-const getAccessControlConditions = () => {
-  return [
-    {
-      contractAddress: "",
-      standardContractType: "",
-      chain: "ethereum",
-      method: "eth_getBalance",
-      parameters: [":userAddress", "latest"],
-      returnValueTest: {
-        comparator: ">=",
-        value: "0000000000000", // 0 ETH, so anyone can open
-      },
-    },
-  ];
-};
 
 /**
  * Encrypts a string using Lit Protocol.
