@@ -10,8 +10,8 @@ import {
 import dotenv from 'dotenv';
 dotenv.config();
 
-const WAGMI_APP_NAME = "Lit SDK v7 x Irys";
-const WAGMI_PROJECT_ID = process.env.NEXT_PUBLIC_PROJECT_ID;
+const WAGMI_APP_NAME: string = "Lit SDK v7 x Irys";
+const WAGMI_PROJECT_ID: string = process.env.NEXT_PUBLIC_PROJECT_ID || "";
 
 const WAGMI_CHAINS = [
   mainnet,
